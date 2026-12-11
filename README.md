@@ -26,6 +26,13 @@ python main.py list
 python main.py report 2026-12
 ```
 
+For a separate database, add `--db path/to/expenses.sqlite3` before the command. A report prints one line per day, with bar length scaled to ten dollars:
+
+```text
+2026-12-01 $12.50 #
+Total: $12.50
+```
+
 ## How it works
 
 Each expense is stored as integer cents with an ISO date in SQLite. Monthly reports aggregate values in SQL and render a simple terminal chart.
@@ -33,8 +40,10 @@ Each expense is stored as integer cents with an ISO date in SQLite. Monthly repo
 ## Project structure
 
 ```text
-main.py
-tests/
+04-expense-tracker/
+├── main.py
+└── tests/
+    └── test_expenses.py
 ```
 
 ## Running the tests
